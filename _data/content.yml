@@ -43,24 +43,143 @@ long_tail:
   result_title: 76% less rear lift in simulation
   result_note: Rear-axle lift at 120 km/h. Lower is better.
   result_bars:
-    - {name: Stock car, value: 289, detail: "The unmodified Giulia Ti. Drag is 466 N."}
-    - {name: First redesign, value: 120, detail: "169 N less rear lift than stock. Drag is 468 N, which is no measurable change."}
-    - {name: Raised edge, value: 70, highlight: true, detail: "219 N less rear lift than stock, give or take 23 N of run scatter. Drag is 464 N, which is no measurable change."}
+    - {name: Stock car, value: 289, detail: "The unmodified Giulia Ti. Drag is 466 N."}
+    - {name: First redesign, value: 120, detail: "169 N less rear lift than stock. Drag is 468 N, which is no measurable change."}
+    - {name: Raised edge, value: 70, highlight: true, detail: "219 N less rear lift than stock, give or take 23 N of run scatter. Drag is 464 N, which is no measurable change."}
   result_text: |-
-    My first redesign still had 120 N of rear lift. I raised the rear edge 12 mm, and that brought it down to 70 N.
+    My first redesign still had 120 N of rear lift. I raised the rear edge 12 mm, and that brought it down to 70 N.
 
-    That changes the whole car too. At 120 km/h, the stock car has 148 N of total lift in simulation. With my tail, it has about 67 N of downforce. The rear axle still lifts a little, but the downforce at the front now outweighs it.
+    That changes the whole car too. At 120 km/h, the stock car has 148 N of total lift in simulation. With my tail, it has about 67 N of downforce. The rear axle still lifts a little, but the downforce at the front now outweighs it.
 
     For handling, that puts about 22 kg more load on the rear tires at that speed, and the front stays about the same. I expect more rear grip and a steadier car in fast corners and lane changes. I haven't tested that on the road yet.
 
-    I set my limits before that run: at most 105 N of rear lift and 12 N of added drag. It passed both, so I built it into the CAD.
+    I set my limits before that run: at most 105 N of rear lift and 12 N of added drag. It passed both, so I built it into the CAD.
+  flow_title: 31 simulations to get here
+  flow_text: I ran 16 simulations on a 2D slice of the car, then 15 on the full car in 3D. The 3D runs covered 13 different shapes and took about 44 hours of solving on my Mac. Everything below comes from those runs.
+  flow_caption: Simulated air at 120 km/h over my final tail. Red surfaces are pushed down or in by the air. Blue surfaces are sucked outward. The white lines follow the air.
+  scan_title: I measured my own car first
+  scan_text: |-
+    I scanned the back of my Giulia with my phone and lined it up with the 3D model I was using. My real trunk sits about 50 mm lower at the rear edge than the model did, so I corrected the model before designing anything on it.
+
+    A phone scan of shiny white paint is only good to about 15 mm, so I still need to check that height with a tape measure.
+  twod_title: My first runs had a mistake, and I found it
+  twod_text: |-
+    I started in 2D because each run takes minutes instead of hours. The air was breaking away early on the rear window, and I traced it to small steps that my own outline script had left there.
+
+    I smoothed the outline and ran everything again. The air stayed attached further down the glass and the lift changed a lot. I also tested a taller wind tunnel and a different wall mesh, to see which results I could trust. The drag changes held up. The size of the lift changes didn't, so I moved to 3D.
+  twod_before: "Before: the steps make the air break away early. Inside the orange line, air flows backward."
+  twod_after: "After: the air stays attached further down the glass."
+  mesh_title: Then I checked the simulation itself
+  mesh_text: |-
+    My script wraps the car model in a closed skin, within about 0.5 mm of the original for half of the surface, and fills the air around it with about 2.7 million cells. They are smallest near the body, where the air changes fastest.
+
+    To see how much the mesh affects the answer, I ran the same car on three meshes. Rear lift moved by only 5 N from the medium mesh to the fine one, so I used medium for every design. Front lift moved by 32 N, so I don't read much into small front changes.
+  mesh_caption: The medium mesh around my final tail, colored by air speed.
+  mesh_rows:
+    - {name: Coarse, cells: 1.4 million, drag: 465 N, rear: 75 N, time: 1.5 hours}
+    - {name: Medium, cells: 2.6 million, drag: 469 N, rear: 27 N, time: 3 hours}
+    - {name: Fine, cells: 5.0 million, drag: 480 N, rear: 32 N, time: 6 hours}
+  designs_title: Every full-car shape I simulated
+  designs_text: Same camera, speed, color scale and solver settings for all 13. Red on the rear glass and trunk means the air is pushing the car down there.
+  design_groups:
+    - title: "First idea: a moving panel"
+      text: These use the Quadrifoglio model with its factory lip, so I compare them with each other and not with my Ti.
+      class: c4
+      items:
+        - {img: p-panel-low, name: Lowered 12°, note: "115 N rear lift, 464 N drag"}
+        - {img: p-panel-level, name: Level, note: "27 N rear lift, 469 N drag"}
+        - {img: p-panel-16, name: Raised 16.5°, note: "67 N rear downforce, 502 N drag"}
+        - {img: p-panel-25, name: Raised 25°, note: "66 N rear downforce, 509 N drag"}
+    - title: "Second idea: a widebody kit"
+      text: The bridge wing gave the most downforce. Each degree I raised it added about 10 N of rear downforce and 4 N of drag, with no sweet spot. The long tail did most of the job for almost no drag.
+      class: c3
+      items:
+        - {img: p-kit-no-tail, name: "Kit, no tail", note: "314 N rear lift, 502 N drag"}
+        - {img: p-kit-tail, name: "Kit, long tail", note: "82 N rear lift, 504 N drag"}
+        - {img: p-wing-0, name: Bridge wing, note: "2 N rear lift, 521 N drag"}
+        - {img: p-wing-5, name: Wing raised 5.5°, note: "25 N rear downforce, 535 N drag"}
+        - {img: p-wing-11, name: Wing raised 11°, note: "110 N rear downforce, 568 N drag"}
+        - {img: p-wing-16, name: Wing raised 16.5°, note: "165 N rear downforce, 592 N drag"}
+    - title: "Where I ended up: a tail at stock width"
+      class: c3
+      items:
+        - {img: p-stock, name: Stock Giulia Ti, note: "289 N rear lift, 466 N drag"}
+        - {img: p-redesign, name: First redesign, note: "120 N rear lift, 468 N drag"}
+        - {img: p-final, name: "Raised edge, final", note: "70 N rear lift, 464 N drag"}
+  trade_title: The final tail keeps stock drag
+  trade_text: |-
+    Each dot is one full-car shape. Lower means less rear lift, and further left means less drag. Point at or tap a dot to see its numbers.
+
+    The wings went lowest, but they also moved right. My final tail sits straight below the stock car: 219 N less rear lift for the same drag. That is why I chose it.
+
+    Compare colors loosely. The moving panel cars have a factory lip, and the widebody cars are wider and lower.
+  shapes_title: I kept reshaping it
+  shapes_text: Between the widebody and the redesign, I built five versions of the tail at stock width. I checked each one in plain gray, because paint and reflections hide bad surfaces. I didn't simulate these five. They taught me how to get the corners and edges right.
+  shapes:
+    - {img: s-wide, name: Widebody, note: The kit's tail on wide rear fenders}
+    - {img: s-v1, name: Version 1, note: "Stock width, no flares"}
+    - {img: s-v2, name: Version 2, note: A 15 mm recess with a lip at the back}
+    - {img: s-v3, name: Version 3, note: The lip wraps around both corners}
+    - {img: s-v4, name: Version 4, note: The lip becomes a rim around the lid}
+    - {img: s-v5, name: Version 5, note: Corners filled and smoothed}
+    - {img: s-sb, name: First redesign, note: "Rebuilt in Fusion 360 above the stock bumper"}
+    - {img: s-kick, name: Raised edge, note: The final shape}
+  why_title: Why it works
+  why_text: |-
+    The tail slows the air in front of it, and slower air pushes harder. So most of the gain isn't on the tail itself. About a third of it is on the rear glass.
+
+    Behind the stock car, the air follows the trunk down toward the road, and that lifts the rear. With the tail, it leaves higher and flatter. The pocket of slow air behind the car gets taller, but drag still came out the same.
+  air_stock: "Stock car. Dark air is slow. Inside the orange line it flows backward."
+  air_final: "Final tail. The air leaves from a higher edge."
+  wake_stock: "Stock car: lost energy in the air behind it. The wake spreads low and splits in two."
+  wake_final: "Final tail: the wake stays taller and in one piece."
+  top_stock: Stock car from above
+  top_final: "Final tail: more red, so more push down"
+  regions_title: Where the 219 N came from
+  regions_note: Rear lift removed between the stock car and the final tail
+  regions:
+    - {name: Rear glass, value: 75, highlight: true, detail: "The biggest share, and it isn't even part of the tail."}
+    - {name: Trunk and tail, value: 60, detail: The top of the tail itself.}
+    - {name: Underside, value: 31, detail: "The floor and wheel arches. I trust this part least, because it drifted during the runs."}
+    - {name: Upper rear face, value: 28, detail: "The back of the car above the bumper. It also adds some drag, which the rear glass gives back."}
+    - {name: Roof, value: 17, detail: "The tail's effect reaches this far forward."}
+    - {name: Everything else, value: 8, detail: "Sides, wheels, front and lower bumper together."}
+  edge_title: How I found the last 50 N
+  edge_text: |-
+    I set up a Claude subagent whose only job is to study each run. It checks if the run can be trusted, finds where the lift comes from and ranks changes to try. Raising the rear edge by 12 mm was its top pick.
+
+    I wrote down what would count as a fail before I ran it: more than 105 N of rear lift, or more than 12 N of added drag. It came back with 70 N and no added drag.
+  profile_title: Rear deck height at the center, mm
+  profile_note: Distance back from the CAD origin, mm. Height is stretched to show the 12 mm.
+  pressure_title: Pressure along the glass and trunk
+  pressure_note: Distance back, mm, measured 300 mm off center. Higher pushes the car down more.
+  settling_title: Rear lift as each run settles, N
+  settling_note: Solver steps. I average the shaded last 1,000.
+  log_title: The full test log
+  log:
+    - {run: "1", what: "2D slice, four panel angles, three meshes", found: "The results didn't settle. I found a fault in my outline."}
+    - {run: "2", what: "2D again with a smoother outline, twice as many steps", found: "The forces steadied. Raising the panel cut lift at every angle."}
+    - {run: "3", what: 2D with a taller tunnel and a thicker wall cell, found: "Drag changes held up. Lift size depended on the wall mesh."}
+    - {run: "4", what: "First full 3D car, 1,500 steps", found: "Stable, but rear lift was still moving. I went to 4,000 steps."}
+    - {run: "5", what: AirShaper online wind tunnel trial, found: "The raw model was too rough, so I didn't use the result."}
+    - {run: "6", what: "3D moving panel, three positions", found: "Raised 25°, it took off 93 N of rear lift."}
+    - {run: "7", what: "Mesh study, 1.4 to 5.0 million cells", found: Rear lift is good to about 5 N on the medium mesh.}
+    - {run: "8", what: 3D moving panel at 16.5°, found: "As good as 25°, with less travel."}
+    - {run: "9", what: Widebody kit with the long tail, found: "82 N of rear lift, but I had no fair car to compare it with."}
+    - {run: "10", what: Same kit without the tail, found: "The tail alone removes about 230 N for 2 N of drag."}
+    - {run: "11", what: Bridge wing on the kit, found: "Rear lift near zero, for 19 N of drag."}
+    - {run: "12", what: Bridge wing raised 16.5°, found: "165 N of rear downforce, for 90 N of drag."}
+    - {run: "13", what: Bridge wing at 5.5° and 11°, found: A straight trade between drag and downforce.}
+    - {run: "Stock", what: My Giulia Ti with nothing added, found: "289 N of rear lift. This is my baseline."}
+    - {run: "14", what: Redesigned tail with the stock bumper, found: "Rear lift down to 120 N, drag unchanged."}
+    - {run: "15", what: Rear edge raised 12 mm, found: "Rear lift down to 70 N, drag unchanged."}
   story_title: How I got here
-  widebody_title: I started with a widebody
-  widebody_text: In simulation, the widebody kit's long tail cut rear lift by 74% compared with the same kit without it. A bridge wing removed more lift, but it raised total drag from 502 to 521 N. With the tail, drag was 504 N, a change smaller than the simulation's own scatter. I chose the tail.
+  widebody_title: My first tail was part of a widebody
+  widebody_text: In simulation, the widebody kit's long tail cut rear lift by 74% compared with the same kit without it. A bridge wing removed more lift, but it raised total drag from 502 to 521 N. With the tail, drag was 504 N, a change smaller than the simulation's own scatter. I chose the tail.
   widebody_bars:
-    - {name: "Kit, no tail", value: 314, detail: "The widebody kit on its own. Drag is 502 N."}
-    - {name: Long tail, value: 82, highlight: true, detail: "232 N less rear lift. Drag is 504 N."}
-    - {name: Bridge wing, value: 2, detail: "312 N less rear lift, but drag rises to 521 N."}
+    - {name: "Kit, no tail", value: 314, detail: "The widebody kit on its own. Drag is 502 N."}
+    - {name: Long tail, value: 82, highlight: true, detail: "232 N less rear lift. Drag is 504 N."}
+    - {name: Bridge wing, value: 2, detail: "312 N less rear lift, but drag rises to 521 N."}
   print_title: Then I printed it at 1:20
   print_text: The print showed me two problems. My kit covered the fuel filler, and I had made the rear too wide.
   redesign_title: So I redesigned it around the stock bumper
@@ -71,9 +190,9 @@ long_tail:
   limits: |-
     I haven't confirmed any of this on my real car, and I haven't printed or fitted the new tail.
 
-    These are steady OpenFOAM runs at one speed with no crosswind, using about 2.7 million cells for the redesign. I simulated a reshaped mesh. The finished CAD part matches it within 0.5 mm over 99.7% of the top surface.
+    These are steady OpenFOAM runs at one speed with no crosswind, using about 2.7 million cells for the redesign. I simulated a reshaped mesh. The finished CAD part matches it within 0.5 mm over 99.7% of the top surface.
 
-    The three widebody models share a stray strip at the front wheel. I fixed the geometry but haven't rerun them, so I only compare those designs with each other.
+    All six widebody runs share a stray strip at the front wheel. I fixed the geometry but haven't rerun them. I trust the comparisons between widebody cars, and treat the ones against my stock-width cars as approximate.
 
 snorkel:
   title: A snorkel designed to feed my turbo cooler air

@@ -35,6 +35,18 @@ if (box) {
   svg.addEventListener('pointerleave', () => { g.setAttribute('visibility', 'hidden'); tip.hidden = true; });
 }
 
+// Dots with a data-tip show it when pointed at, focused or tapped
+for (const dot of $$('[data-tip]')) {
+  const plot = dot.closest('.plot'), tip = $('.tip', plot);
+  const show = () => {
+    const p = plot.getBoundingClientRect(), d = dot.getBoundingClientRect(); tip.hidden = false; tip.textContent = dot.dataset.tip;
+    tip.style.left = Math.max(0, Math.min(p.width - tip.offsetWidth, d.left - p.left + d.width / 2 - tip.offsetWidth / 2)) + 'px';
+    tip.style.top = d.top - p.top - tip.offsetHeight - 8 + 'px';
+  };
+  for (const e of ['pointerenter', 'focus', 'click']) dot.addEventListener(e, show);
+  for (const e of ['pointerleave', 'blur']) dot.addEventListener(e, () => { tip.hidden = true; });
+}
+
 // 3D tail, loaded only when it is about to scroll into view
 const view = $('#tail3d');
 if (view) new IntersectionObserver((es, io) => {
