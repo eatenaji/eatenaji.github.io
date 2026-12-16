@@ -8,7 +8,7 @@ email: ethanaji10@gmail.com
 linkedin: https://www.linkedin.com/in/ethan-aji-449740217
 
 home:
-  result: My latest tail turns 148 N of lift into 67 N of downforce at 120 km/h in simulation, with no measurable change in drag.
+  result: My latest tail cuts my Giulia's rear lift by 76% in simulation, with no measurable change in drag.
   about: I'm studying automotive systems engineering at Arizona State, and I'm looking for a Summer 2027 internship.
 
 # The three projects on the home page. "page" is the file each one links to.
@@ -17,7 +17,7 @@ projects:
     page: long-tail.html
     image: tail-rear.jpg
     alt: Render of a white Giulia with the new tail, seen from behind
-    text: I wanted less rear lift without giving up my stock bumper. In simulation, this tail cuts it by 76%, from 289 N to 70 N, which should help grip and stability at speed.
+    text: I wanted less rear lift without giving up my stock bumper. In simulation, this tail takes it from 289 N to 70 N, which should help grip and stability at speed.
     tools: Fusion 360, Blender, OpenFOAM, SolidWorks
     status: Designed and simulated
   - title: Ram air snorkel
