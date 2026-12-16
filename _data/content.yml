@@ -115,13 +115,14 @@ long_tail:
     Compare colors loosely. The moving panel cars have a factory lip, and the widebody cars are wider and lower.
   shapes_title: I kept reshaping it
   shapes_text: Between the widebody and the redesign, I built five versions of the tail at stock width. I checked each one in plain gray, because paint and reflections hide bad surfaces. I didn't simulate these five. They taught me how to get the corners and edges right.
+  versions:
+    - {name: Version 1, text: "I took the flares off and narrowed the tail to the stock body. It was a plain wedge that blended into the fenders above the taillights."}
+    - {name: Version 2, text: "I sank the top of the lid by 15 mm, which left a 30 mm lip along the back edge."}
+    - {name: Version 3, text: "I carried that lip around both rear corners. The surface came out rough, so I used a finer mesh there and smoothed it."}
+    - {name: Version 4, text: "I turned the lip into a rim around the whole trunk lid. That kept the corners full and removed a hollow that version 3 had left."}
+    - {name: Version 5, text: "I filled and smoothed the rear corners without covering any more of the taillights."}
   shapes:
-    - {img: s-wide, name: Widebody, note: The kit's tail on wide rear fenders}
-    - {img: s-v1, name: Version 1, note: "Stock width, no flares"}
-    - {img: s-v2, name: Version 2, note: A 15 mm recess with a lip at the back}
-    - {img: s-v3, name: Version 3, note: The lip wraps around both corners}
-    - {img: s-v4, name: Version 4, note: The lip becomes a rim around the lid}
-    - {img: s-v5, name: Version 5, note: Corners filled and smoothed}
+    - {img: s-wide, name: Widebody, note: Where I started}
     - {img: s-sb, name: First redesign, note: "Rebuilt in Fusion 360 above the stock bumper"}
     - {img: s-kick, name: Raised edge, note: The final shape}
   why_title: Why it works
