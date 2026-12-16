@@ -22,7 +22,7 @@ if (box) {
     <polyline points="${line(1)}" fill="none" stroke="#5B6B75" stroke-width="2.5"/><polyline points="${line(2)}" fill="none" stroke="#B92B1A" stroke-width="2.5"/>
     <text class="l" x="330" y="${Y(1945)}">Widebody kit</text><text class="l" x="60" y="${Y(1715)}">Stock car and redesign</text>
     <text x="44" y="228">1400</text><text x="484" y="228" text-anchor="end">2200 mm back</text>
-    <g visibility="hidden"><line y1="14" y2="204" stroke="#16191B"/><circle r="5" fill="#5B6B75" stroke="#F3F3F1" stroke-width="2"/><circle r="5" fill="#B92B1A" stroke="#F3F3F1" stroke-width="2"/></g></svg><div class="tip" hidden></div>`;
+    <g visibility="hidden"><line y1="14" y2="204" stroke="#16191B"/><circle r="5" fill="#5B6B75" stroke="#fff" stroke-width="2"/><circle r="5" fill="#B92B1A" stroke="#fff" stroke-width="2"/></g></svg><div class="tip" hidden></div>`;
   const svg = $('svg', box), g = $('g', svg), tip = $('.tip', box);
   svg.addEventListener('pointermove', e => {
     const b = svg.getBoundingClientRect(), x = (e.clientX - b.left) / b.width * 490;
