@@ -1,12 +1,12 @@
 ---
 layout: page
-title: Ram air snorkel
-description: An intake duct designed to feed a turbocharged Giulia cooler air, and the plan to test it.
+title: Ram Air Snorkel
+description: A snorkel I designed to bring cooler air to my turbocharged Giulia, and how I plan to test it.
 ---
 {% assign c = site.data.content %}{% assign t = c.snorkel %}
 <section class="wrap split head"><div><h1>{{ t.title }}</h1><p class="lead">{{ t.intro }}</p><p class="note">{{ t.note }}</p></div><img class="plain" src="assets/img/snorkel.jpg" alt="Render of the ram air snorkel"></section>
 <section class="wrap split"><h2>{{ t.finding_title }}</h2><div class="prose">{{ t.finding | markdownify }}</div></section>
 <section class="wrap"><h2>{{ t.test_title }}</h2><p class="measure">{{ t.test_text }}</p>
-<table class="tests"><thead><tr><th scope="col">Question</th><th scope="col">Measurement</th><th scope="col">Pass mark</th></tr></thead><tbody>{% for r in t.tests %}<tr><th scope="row">{{ r.question }}</th><td data-l="Measurement">{{ r.measure }}</td><td data-l="Pass mark">{{ r.pass }}</td></tr>{% endfor %}</tbody></table></section>
+<table class="tests"><thead><tr><th scope="col">Question</th><th scope="col">What I will measure</th><th scope="col">Goal</th></tr></thead><tbody>{% for r in t.tests %}<tr><th scope="row">{{ r.question }}</th><td data-l="What I will measure">{{ r.measure }}</td><td data-l="Goal">{{ r.pass }}</td></tr>{% endfor %}</tbody></table></section>
 <section class="wrap split"><img src="assets/img/snorkel-cad.jpg" alt="The snorkel in Fusion 360, built by script" loading="lazy"><div><h2>{{ t.build_title }}</h2><div class="prose">{{ t.build | markdownify }}</div></div></section>
-<p class="wrap next"><a class="link" href="spoiler.html">Next: Active spoiler</a></p>
+<p class="wrap next"><a class="link" href="spoiler.html">Next: Active Spoiler</a></p>
