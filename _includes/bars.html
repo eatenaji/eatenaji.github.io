@@ -1,0 +1,3 @@
+<figure class="bars"><figcaption>{{ include.note }}</figcaption>
+<ul>{% for b in include.bars %}<li{% if b.highlight %} class="hi"{% endif %} tabindex="0" data-detail="{{ b.detail | escape }}"><span class="n">{{ b.name }}</span><span class="t"><i style="width:{{ b.value | times: 100.0 | divided_by: include.max }}%"></i><b>{{ b.value }} N</b></span></li>{% endfor %}</ul>
+<p class="detail" aria-live="polite" data-hint>Point at or tap a bar for details.</p></figure>

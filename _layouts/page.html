@@ -1,0 +1,28 @@
+{% assign c = site.data.content %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title | escape }} | {% endif %}{{ c.name }}</title>
+<meta name="description" content="{{ page.description | default: c.home.about | escape }}">
+<meta property="og:title" content="{{ page.title | default: c.name | escape }}">
+<meta property="og:description" content="{{ page.description | default: c.home.about | escape }}">
+{% if site.url and site.url != "" %}<meta property="og:image" content="{{ site.url }}{{ site.baseurl }}/assets/img/share.jpg">{% endif %}
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2316191B'/%3E%3Cpath d='M5 21h15l7-9v4l-5 8H5z' fill='%23F3F3F1'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/amethysta-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="importmap">{"imports":{"three":"./assets/js/three/three.module.js"}}</script>
+<script type="module" src="assets/js/site.js"></script>
+</head>
+<body class="{{ page.body }}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="me" href="index.html">{{ c.name }}</a><nav aria-label="Main"><a href="index.html#work">Work</a><a href="index.html#experience">Experience</a><a href="#contact">Contact</a></nav></header>
+<main id="main">
+{{ content }}
+</main>
+<footer id="contact" class="contact"><div class="wrap">
+<h2>{{ c.contact.title }}</h2><p>{{ c.contact.text }}</p>
+<p class="actions"><a class="btn" href="mailto:{{ c.email }}">{{ c.email }}</a><a class="link" href="{{ c.linkedin }}">LinkedIn</a><a class="link" href="assets/Ethan_Aji_Portfolio.pdf" download>Download the PDF</a></p>
+</div></footer>
+</body>
+</html>

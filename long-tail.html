@@ -1,0 +1,20 @@
+---
+layout: page
+title: A long tail for my Giulia Ti
+description: A fixed tail for an Alfa Romeo Giulia that cuts rear lift by 76% in simulation.
+---
+{% assign c = site.data.content %}{% assign t = c.long_tail %}
+<section class="wrap head"><h1>{{ t.title }}</h1><p class="lead">{{ t.intro }}</p></section>
+<section class="viewer"><div id="tail3d" data-model="assets/models/tail.glb"><p class="status">Loading the 3D model…</p><noscript>The 3D view needs JavaScript.</noscript></div>
+<div class="panel"><h2>{{ t.viewer_title }}</h2><p>{{ t.viewer_text }}</p><p class="note">Drag to turn. Pinch, or use the buttons, to zoom. Arrow keys also work.</p>
+<div class="controls" hidden><button type="button" data-view="rear">Rear</button><button type="button" data-view="side">Side</button><button type="button" data-view="top">Top</button><button type="button" data-zoom="0.8" aria-label="Zoom in">+</button><button type="button" data-zoom="1.25" aria-label="Zoom out">−</button><label>Pull the parts apart<input type="range" min="0" max="100" value="0" data-explode></label></div></div></section>
+<section class="wrap split"><div><h2>{{ t.result_title }}</h2>{% include bars.html bars=t.result_bars max=340 note=t.result_note %}</div><div class="prose low">{{ t.result_text | markdownify }}</div></section>
+<section class="wrap"><h2>{{ t.story_title }}</h2></section>
+<section class="wrap split"><img src="assets/img/long-tail.jpg" alt="Render of a white Giulia with the first widebody long tail, seen from behind"><div><h3>{{ t.widebody_title }}</h3><p>{{ t.widebody_text }}</p>{% include bars.html bars=t.widebody_bars max=370 note=t.result_note %}</div></section>
+<section class="wrap split flip"><div><h3>{{ t.print_title }}</h3><p>{{ t.print_text }}</p></div><img src="assets/img/print.jpg" alt="Photo of the green and white 1:20 print on a desk" loading="lazy"></section>
+<section class="wrap split"><img src="assets/img/tail-cad.jpg" alt="Fusion 360 model of the Giulia with the new tail parts in red, above the stock bumper and diffuser" loading="lazy"><div><h3>{{ t.redesign_title }}</h3><p>{{ t.redesign_text }}</p>
+<figure class="width"><figcaption><b>{{ t.width_title }}</b></figcaption><div id="width"></div><details><summary>Show the numbers</summary><table id="widthtable"><tr><th scope="col">Distance back, mm</th><th scope="col">Widebody kit</th><th scope="col">Stock and redesign</th></tr><tr><td>1410</td><td>1968</td><td>1803</td></tr><tr><td>1600</td><td>1955</td><td>1797</td></tr><tr><td>1700</td><td>1942</td><td>1787</td></tr><tr><td>1800</td><td>1918</td><td>1763</td></tr><tr><td>1900</td><td>1879</td><td>1724</td></tr><tr><td>2000</td><td>1834</td><td>1679</td></tr><tr><td>2100</td><td>1797</td><td>1642</td></tr><tr><td>2200</td><td>1624</td><td>1502</td></tr></table></details></figure></div></section>
+<figure class="wrap final"><img src="assets/img/tail-rear.jpg" alt="Render of a white Giulia with the finished tail, stock bumper and diffuser" loading="lazy"><figcaption class="note">{{ t.render_caption }}</figcaption></figure>
+<figure class="wide"><img src="assets/img/airflow.jpg" alt="Simulated air speed around the base car" loading="lazy"><figcaption class="wrap note">Simulated air speed along the centerline of the base car. Darker is slower.</figcaption></figure>
+<section class="wrap split limits"><h2>{{ t.limits_title }}</h2><div class="prose">{{ t.limits | markdownify }}</div></section>
+<p class="wrap next"><a class="link" href="snorkel.html">Next: Ram air snorkel</a></p>

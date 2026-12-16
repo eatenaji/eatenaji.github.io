@@ -1,0 +1,15 @@
+---
+layout: page
+body: home
+---
+{% assign c = site.data.content %}
+<section class="hero"><img src="assets/img/cover.jpg" srcset="assets/img/cover-small.jpg 1000w, assets/img/cover.jpg 2000w" sizes="100vw" alt="Ethan's white Alfa Romeo Giulia at sunset" fetchpriority="high">
+<div class="wrap"><h1>{{ c.name }}</h1>
+<div class="foot"><p>{{ c.home.about }}</p><p class="actions"><a class="btn" href="long-tail.html">See the long tail</a><a class="link" href="mailto:{{ c.email }}">Email me</a></p></div></div></section>
+<section id="work" class="wrap work"><h2 class="statement">{{ c.home.result }}</h2>
+{% for p in c.projects %}<a class="project" href="{{ p.page }}"><img src="assets/img/{{ p.image }}" alt="{{ p.alt | escape }}" loading="lazy"><div><h3>{{ p.title }}</h3><p>{{ p.text }}</p><p class="note">{{ p.tools }}<br>{{ p.status }}</p></div></a>{% endfor %}</section>
+<section class="wrap split"><div><h2>{{ c.small_projects.title }}</h2><dl class="rows">{% for s in c.small_projects.list %}<div><dt>{{ s.name }}<span class="note">{{ s.note }}</span></dt><dd>{{ s.text }}</dd></div>{% endfor %}</dl></div><img src="assets/img/ipod-tray.jpg" alt="Render of the iPod side tray" loading="lazy"></section>
+<section class="photos"><div class="wrap"><h2>{{ c.photos.title }}</h2><p class="note">{{ c.photos.text }}</p></div>
+<div class="grid"><img src="assets/img/murcielago.jpg" alt="White Lamborghini Murciélago in a workshop" loading="lazy"><img src="assets/img/mustang.jpg" alt="Blue Ford Mustang" loading="lazy"><img src="assets/img/shifter.jpg" alt="Gated shifter in the Murciélago" loading="lazy"></div></section>
+<section id="experience" class="wrap split exp"><div><h2>{{ c.experience.title }}</h2><dl class="rows">{% for e in c.experience.list %}<div><dt>{{ e.place }}<span class="note">{{ e.role }}<br>{{ e.dates }}</span></dt><dd>{{ e.text }}</dd></div>{% endfor %}</dl></div>
+<div><h2>{{ c.skills.title }}</h2><ul class="skills">{% for s in c.skills.list %}<li>{{ s }}</li>{% endfor %}</ul></div></section>
