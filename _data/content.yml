@@ -234,10 +234,10 @@ spoiler:
 small_projects:
   title: Other projects
   list:
-    - {name: iPod nano side tray, note: Pictured, text: This plugs my iPod nano into the side of my MacBook. I measured the connectors with calipers, designed it in Fusion 360 and 3D printed it. It is printed and working.}
+    - {name: iPod nano side tray, note: Pictured, text: "This plugs my iPod nano into the side of my MacBook. I measured the connectors with calipers, designed it in Fusion 360 and 3D printed it. It is printed and working."}
     - {name: Sparkyville power plant, note: "Team of four, 2026", text: We built a small working prototype that makes electricity from water and sunlight. I engineered the water wheel and pulley system.}
     - {name: Mars in the Making, note: "Team of four, 2024", text: We designed an automated robot that harvests plants on Mars.}
-    - {name: Phone blocker, note: "", text: I use an NFC tag and iPhone Shortcuts to block distracting apps. It works on a real phone, but I have not made the case for it yet.}
+    - {name: Phone blocker, note: "", text: "I use an NFC tag and iPhone Shortcuts to block distracting apps. It works on a real phone, but I have not made the case for it yet."}
 
 photos:
   title: Automotive photography

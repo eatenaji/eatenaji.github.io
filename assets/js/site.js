@@ -47,6 +47,17 @@ for (const dot of $$('[data-tip]')) {
   for (const e of ['pointerleave', 'blur']) dot.addEventListener(e, () => { tip.hidden = true; });
 }
 
+// Blocks below the screen fade and slide in as they scroll into view, one after another when several arrive together
+if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const unit = '.project, figure, .prose, .compare, .rows > div, .skills li, tbody tr, h2, h3, p, img';
+  const io = new IntersectionObserver(es => es.filter(e => e.isIntersecting).forEach((e, i) => {
+    io.unobserve(e.target); e.target.style.setProperty('--d', Math.min(i, 5) * .08 + 's'); e.target.classList.remove('wait');
+  }), { rootMargin: '0px 0px -8% 0px' });
+  for (const el of $$(unit)) if (!el.closest('.viewer') && !el.parentElement.closest(unit) && el.getBoundingClientRect().top > innerHeight) {
+    el.classList.add('reveal', 'wait'); io.observe(el);
+  }
+}
+
 // 3D tail, loaded only when it is about to scroll into view
 const view = $('#tail3d');
 if (view) new IntersectionObserver((es, io) => {
