@@ -186,6 +186,23 @@ long_tail:
   redesign_title: Redesigning it around the stock bumper
   redesign_text: My new parts are shown in red, and they stop above the stock bumper. I added a second cap that sits flush with the body and covers the original fuel door, so the body line stays uniform. The design also uses less material, going from 7.6 to 5.4 liters, partly because the flares are gone.
   render_caption: My Blender render of the final design, from the same angle as the widebody render above.
+  renders_title: Studio renders of the finished car
+  renders_text: |-
+    I rendered the finished car in Blender in a studio setting. It has the long tail, the side skirts I designed after it and a matte carbon fiber rear diffuser. I also lowered the model on coilovers, 20 mm at the front and 36 mm at the rear, and added 7.5 mm wheel spacers. These are renders, not photos of my car.
+  renders:
+    - {img: front-q, name: Front three-quarter}
+    - {img: front, name: Front}
+    - {img: front-q-r, name: Front three-quarter from the other side}
+    - {img: side, name: Side}
+    - {img: rear-q, name: Rear three-quarter}
+    - {img: rear, name: Rear}
+    - {img: rear-q-r, name: Rear three-quarter from the other side}
+    - {img: high, name: From above}
+    - {img: low-rear, name: Low rear angle}
+    - {img: trunk, name: The trunk lid blending into the tail}
+    - {img: skirt, name: Side skirt and rear wheel}
+    - {img: front-detail, name: Headlight and grille}
+    - {img: diffuser, name: Carbon fiber diffuser and exhaust tips}
   width_title: Rear width, mm
   limits_title: What still needs to be tested
   limits: |-
