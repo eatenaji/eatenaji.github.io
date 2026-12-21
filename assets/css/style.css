@@ -99,3 +99,4 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:t
 @keyframes open{from{clip-path:inset(0 7% round 72px)}to{clip-path:inset(0 0% round calc(var(--r)*1.25))}}
 @keyframes leave{to{scale:.92;opacity:.4}}
 @media print{.wait{opacity:1;translate:none;scale:none}}
+#design .tiles+.split{margin-top:calc(var(--gap) / 2)}#design .rows{margin-top:32px}

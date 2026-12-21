@@ -181,6 +181,33 @@ long_tail:
     - {name: "Kit, no tail", value: 314, detail: "The widebody kit without a tail. Drag is 502 N."}
     - {name: Long tail, value: 82, highlight: true, detail: "232 N less rear lift. Drag is 504 N."}
     - {name: Bridge wing, value: 2, detail: "312 N less rear lift, but drag goes up to 521 N."}
+  choice_title: Choosing my own design over the bridge wing
+  choice_text: |-
+    The bridge wing gave me better results than the long tail. On the widebody kit, it brought rear lift down to 2 N, compared with 82 N for the long tail. When I raised it to 16.5°, it made 165 N of rear downforce.
+
+    I still chose the long tail. A wing on two pillars looked like something added on after the car was built, and I wanted a design that looked like it came from Alfa Romeo. The Giulia already has a small lip built into its trunk lid, and its body lines rise toward the rear. I drew the shape I wanted over the car model: a straight wedge for the tail, with a sharp line that runs from the rear fender up to the tip of the tail.
+
+    The long tail also added almost no drag. The wing raised the drag from 502 to 521 N at its lowest angle, and to 592 N at 16.5°.
+  choice_wing: The bridge wing on the widebody kit.
+  choice_drawing: My drawing over the car model. The blue lines show the tail and the body line I wanted.
+  drawings_title: My drawings
+  drawings_text: I designed the shape by drawing over screenshots of the car model and over pictures of the Giulia. After each drawing, I changed the model to match it, then drew over the new version to fix the next problem.
+  drawings:
+    - {img: red-line, name: The first line, note: "The edge of the tail and the line that runs down into the rear fender."}
+    - {img: wedge-side, name: The wedge from the side, note: "The tail as a straight wedge, with the line from the rear fender running to its tip. I drew this over an AI-generated picture of a Giulia."}
+    - {img: quarter-fill, name: Filling the rear corner, note: The line from the trunk down into the fender.}
+    - {img: swoop-top, name: One curve from above, note: "The rear edge of the tail as one smooth curve around both corners."}
+    - {img: swoop-rear, name: Smooth height from behind, note: The height of the tail edge falling smoothly into each corner.}
+    - {img: side-skirt, name: Side skirts, note: "The shape I drew for the side skirts, which I designed after the tail."}
+  p4_title: Inspiration from the Ferrari 330 P4
+  p4_text: The Ferrari 330 P4 is one of my favorite car designs. It is a race car from 1967, and it makes its shape at the rear without a wing. The body rises over the rear wheels and becomes the tail. That is the idea I wanted for my Giulia.
+  p4_photo: Ferrari 330 P4. Photo is not my own.
+  p4_mine: My Giulia with the long tail and side skirts
+  p4_compare:
+    - {name: Rising body line, text: "On the P4, the line along the side climbs over the rear wheel and keeps going up to the tail. On my design, the line from the rear fender continues up into the raised rear edge."}
+    - {name: No wing, text: "The P4's tail is part of the body. My tail is part of the trunk lid, so nothing sits on top of the car."}
+    - {name: Sharp rear edge, text: "The P4 ends in a flat back with a sharp top edge. My tail ends in a sharp edge that wraps around the rear corners, and I raised it 12 mm after the simulations."}
+    - {name: What I did not copy, text: "The P4 is a low mid-engine race car and the Giulia is a four-door sedan, so I did not try to copy its proportions. I kept the stock bumper and width and only took the idea of the body flowing into the tail."}
   print_title: 3D printing a 1:20 scale model
   print_text: After I printed a small scale model, I noticed two problems. The fuel filler was covered and could not be used, and the design made the rear end of the car too wide.
   redesign_title: Redesigning it around the stock bumper
