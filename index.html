@@ -6,6 +6,7 @@ body: home
 <section class="hero"><h1>{{ c.name }}</h1>
 <img src="assets/img/cover.jpg" srcset="assets/img/cover-small.jpg 1000w, assets/img/cover.jpg 2000w" sizes="(max-width:820px) 130vw, 80vw" alt="Ethan's white Alfa Romeo Giulia at sunset" fetchpriority="high">
 <div class="intro"><p>{{ c.home.about }}</p><p class="actions"><a class="btn" href="long-tail.html">See the Long Tail project</a><a class="link" href="mailto:{{ c.email }}">Email me</a></p></div></section>
+{% include flow.html %}
 <section id="work" class="wrap work"><h2 class="statement">{{ c.home.result }}</h2>
 {% for p in c.projects %}<a class="project" href="{{ p.page }}"><img src="assets/img/{{ p.image }}" alt="{{ p.alt | escape }}" loading="lazy"><div><h3>{{ p.title }}</h3><p>{{ p.text }}</p><p class="note">{{ p.tools }}<br>{{ p.status }}</p></div></a>{% endfor %}</section>
 <section class="wrap split"><div><h2>{{ c.small_projects.title }}</h2><dl class="rows">{% for s in c.small_projects.list %}<div><dt>{{ s.name }}<span class="note">{{ s.note }}</span></dt><dd>{{ s.text }}</dd></div>{% endfor %}</dl></div><img src="assets/img/ipod-tray.jpg" alt="Render of the iPod side tray" loading="lazy"></section>

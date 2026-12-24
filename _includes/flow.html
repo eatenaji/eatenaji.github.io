@@ -1,0 +1,6 @@
+{% assign f = site.data.content.flow %}<section class="night flow"><div class="wrap split"><h2>{{ f.title }}</h2><p>{{ f.text }}</p></div>
+<canvas role="img" aria-label="Animated air moving over the center of my Giulia, from my simulation. {{ f.caption | escape }}"></canvas>
+<div class="wrap"><div class="readouts"><p><span class="note">Rear lift</span><b><i data-lift>70</i> N</b></p><p><span class="note">Air speed where you point</span><b data-speed>Point at the air</b></p>
+<div class="controls" hidden><button type="button" data-car="stock" data-newtons="289" aria-pressed="false">Stock car</button><button type="button" data-car="tail" data-newtons="70" aria-pressed="true">With my tail</button><button type="button" data-pause>Pause</button></div></div>
+<div class="key"><span>Slow</span><i class="sp"></i><span>Fast</span><i class="back"></i><span>Moving backward</span></div>
+<p class="note measure status-line">{{ f.caption }}</p></div></section>

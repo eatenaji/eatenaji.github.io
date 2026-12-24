@@ -11,6 +11,12 @@ home:
   result: My latest tail cuts my Giulia's rear lift by 76% in simulation, with no measurable change in drag.
   about: I'm studying Automotive Systems Engineering at Arizona State University, and I'm looking for a Summer 2027 internship.
 
+# The moving air on the home page. The rear lift numbers for its two buttons are in _includes/flow.html.
+flow:
+  title: See the air move over my car
+  text: "This is the airflow from my own simulation at 120 km/h. Switch between the stock car and my tail to see how the air behind the car changes. Point at the air, or tap it, to see how fast it is moving and to add smoke."
+  caption: "This is a slice through the center of the car, using the average airflow from each simulation. It plays 16 times slower than real life. The rear lift is for the whole car."
+
 # The three projects on the home page. "page" is the file each one links to.
 projects:
   - title: Giulia Long Tail
@@ -40,6 +46,12 @@ long_tail:
   intro: When I simulated my Giulia Ti at highway speed, I found that the air was creating lift at the rear axle. I designed this long tail to reduce that lift.
   viewer_title: 3D model of the tail
   viewer_text: These are the parts I designed in Fusion 360, without the rest of the car. The trunk lid piece has the raised rear edge. Turn it over to see the ribs inside. The round cap covers the original fuel door.
+  # These lines appear one at a time as you scroll past the 3D model
+  viewer_steps:
+    - Scroll to take the tail apart
+    - The trunk lid piece has the raised rear edge
+    - Two side pieces carry the shape onto the fenders
+    - The round cap covers the original fuel door
   result_title: 76% less rear lift in simulation
   result_note: Rear axle lift at 120 km/h. Lower is better.
   result_bars:
@@ -273,6 +285,9 @@ spoiler:
   control_title: How it is controlled
   control: |-
     I used Arduino C++ for the controller. It reads the speed of the car through OBD-II and uses an accelerometer to detect braking. The code passes all 18 of its software tests.
+  try_title: Drive it yourself
+  try_text: "This runs the same rules as my Arduino code, and it passes the same 18 tests. Hold a pedal and watch when the spoiler goes up."
+  try_note: "The white line is the speed of the car and the red area is the spoiler. The way this car speeds up and slows down is simplified. In the real design, the speed comes from OBD-II and the braking comes from an accelerometer."
   note: I have not built this on my car yet.
 
 small_projects:
@@ -293,7 +308,7 @@ experience:
     - {place: Haus of Euro, role: Media Manager, dates: June to July 2026, text: I helped install bolt-on parts on Lamborghini and Audi cars with Mulletsport Racing. I also led the media for events and the shop.}
     - {place: Sun Devil Motorsports, role: Marketing, dates: February 2026 to now, text: "I take photos and videos of our combustion and electric race cars to document the engineering process. I also managed a crowdfunding campaign that raised $4,800 out of a $12,000 goal."}
     - {place: Polsonics, role: Creative Assistant, dates: 2023 to 2024, text: I set up equipment for live events and helped with sound engineering on Midas and Yamaha systems.}
-    - {place: Arizona State University, role: "B.S.E. Engineering, Automotive Systems", dates: Graduating May 2028, text: I have a minor in Data Science. My GPA is 3.18.}
+    - {place: Arizona State University, role: "B.S.E. Engineering, Automotive Systems", dates: Graduating May 2028, text: I have a minor in Data Science. My GPA is 3.21.}
 
 skills:
   title: Skills

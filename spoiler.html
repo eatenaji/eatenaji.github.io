@@ -6,5 +6,11 @@ description: A spoiler I designed to go up at 120 km/h or under hard braking, wi
 {% assign c = site.data.content %}{% assign t = c.spoiler %}
 <section class="wrap head"><h1>{{ t.title }}</h1><p class="lead">{{ t.intro }}</p></section>
 <section class="wrap"><div class="compare" style="--x:28%"><img src="assets/img/spoiler-up.jpg" alt="Spoiler raised, tilted 16.5 degrees"><img class="over" src="assets/img/spoiler-down.jpg" alt="Spoiler lowered, flush with the trunk"><span class="bar" aria-hidden="true"></span><input type="range" min="0" max="100" value="28" aria-label="Compare the spoiler lowered and raised"></div><p class="ends note"><span>Lowered</span><span>Raised</span></p></section>
+<section class="night" id="drive"><div class="wrap split"><h2>{{ t.try_title }}</h2><p>{{ t.try_text }}</p></div>
+<div class="wrap drive"><div class="stack"><img src="assets/img/spoiler-down.jpg" alt="Render of the spoiler on my trunk. It goes up and down with the controller."><img class="up" src="assets/img/spoiler-up.jpg" alt=""></div>
+<div><div class="readouts"><p><span class="note">Speed</span><b><i data-v>0</i> km/h</b></p><p><span class="note">Spoiler angle</span><b><i data-a>0.0</i>°</b></p></div><p data-why aria-live="polite">Down. It goes up at 120 km/h, or with hard braking above 95 km/h.</p>
+<canvas role="img" aria-label="Chart of the speed and the spoiler position over the last 20 seconds"></canvas>
+<div class="pedals" hidden><button type="button" data-pedal="gas">Hold to speed up</button><button type="button" data-pedal="soft">Hold to brake gently</button><button type="button" data-pedal="hard">Hold to brake hard</button><button type="button" class="play" data-demo>Play a demo drive</button><label><input type="checkbox" data-signal checked> Speed signal connected</label></div></div>
+<p class="note measure">{{ t.try_note }}</p></div></section>
 <section class="wrap split"><div><h2>{{ t.result_title }}</h2><div class="prose">{{ t.result | markdownify }}</div></div><div><h2>{{ t.control_title }}</h2><div class="prose">{{ t.control | markdownify }}</div><p class="note">{{ t.note }}</p></div></section>
 <p class="wrap next"><a class="link" href="long-tail.html">Next: Giulia Long Tail</a></p>

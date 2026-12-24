@@ -1,2 +1,2 @@
 title: Ethan Aji
-exclude: [README.md]
+exclude: [README.md, tests]

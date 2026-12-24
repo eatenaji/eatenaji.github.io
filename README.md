@@ -13,6 +13,11 @@ Upload a new file with the same name to `assets/img/`. Remove location data from
 ## Change the PDF
 Replace `assets/Ethan_Aji_Portfolio.pdf`. The PDF on this site leaves out the phone number, and your main PowerPoint does not.
 
+## The interactive parts
+- Moving air: `assets/js/flow.js`. The data in `assets/data/` comes from my own CFD runs.
+- Spoiler you can drive: `assets/js/drive.js`. The rules are in `spoiler-logic.js`. If my Arduino code changes, change that file too and run `node tests/spoiler.test.mjs drive_profile.csv`.
+- 3D tail: `assets/js/tail3d.js`.
+
 ## Put it online
 1. Make a public repository on GitHub named `yourusername.github.io`.
 2. Upload everything in this folder, including the folders that start with `_`.
@@ -20,3 +25,4 @@ Replace `assets/Ethan_Aji_Portfolio.pdf`. The PDF on this site leaves out the ph
 
 ## Other people's work
 three.js (MIT), Amethysta (SIL Open Font License). Their licenses are next to the files.
+GSAP and ScrollTrigger 3.15.1 (standard "no charge" license, https://gsap.com/standard-license).
