@@ -15,7 +15,7 @@ home:
 flow:
   title: See the air move over my car
   text: "This is the airflow from my own simulation at 120 km/h. Switch between the stock car and my tail to see how the air behind the car changes. Point at the air, or tap it, to see how fast it is moving and to add smoke."
-  caption: "This is a slice through the center of the car, using the average airflow from each simulation. It plays 16 times slower than real life. The rear lift is for the whole car."
+  caption: "This is a slice through the center of the car, using the average airflow from each simulation. It plays 16 times slower than real life. The rear lift is for the whole car. The area of backward air is bigger with my tail, and I explain why on the Long Tail page."
 
 # The three projects on the home page. "page" is the file each one links to.
 projects:
@@ -122,7 +122,9 @@ long_tail:
   trade_text: |-
     Each dot is one of the designs I simulated. Lower on the graph means less rear lift, and further left means less drag. Hover over or tap a dot to see its numbers.
 
-    The wings had the least rear lift, but they also added drag. My final tail has 219 N less rear lift than the stock car with the same amount of drag. That is why I chose it.
+    The wings had the least rear lift, but they also added drag. My final tail has 219 N less rear lift than the stock car with no measurable change in drag. That is why I chose it.
+
+    I also looked at changing the shape to make the wake behind the car smaller. I estimate that the wake would only get 1 to 5% smaller, and it could give back up to 25 N of the lift reduction. A much smaller wake would need a lower rear edge, which gives back about 4 N of rear lift for every 1 mm. The current shape keeps more of the lift reduction, so I did not change it.
 
     The three colors are not an exact comparison. The moving panel cars have a factory lip, and the widebody cars are wider and lower.
   shapes_title: Different iterations of the tail
@@ -141,7 +143,7 @@ long_tail:
   why_text: |-
     The tail slows down the air in front of it, and slower air has higher pressure. That pressure pushes down on the car. Most of the improvement is not on the tail itself, and about a third of it is on the rear glass.
 
-    On the stock car, the air follows the trunk down toward the road, which creates lift at the rear. With the tail, the air leaves the car higher and flatter. The area of slow air behind the car gets taller, but the drag stayed the same.
+    On the stock car, the air follows the trunk down toward the road, which creates lift at the rear. With the tail, the air leaves the car higher and flatter. The area of slow air behind the car gets bigger, but the drag did not measurably change.
   air_stock: "Stock car. Darker areas are slower air. Inside the orange line, the air flows backward."
   air_final: "Final tail. The air leaves the car from a higher edge."
   wake_stock: "Stock car: the disturbed air behind the car stays low and splits in two."
@@ -161,7 +163,7 @@ long_tail:
   edge_text: |-
     I set up a Claude subagent that analyzes the CFD data from each simulation. It checks if the results can be trusted, finds where the lift is coming from and suggests improvements to the design. Its top suggestion was to raise the rear edge by 12 mm.
 
-    Before I ran it, I decided that the design would fail if it had more than 105 N of rear lift or more than 12 N of added drag. The result was 70 N of rear lift with no added drag, which is 50 N less than my first redesign.
+    Before I ran it, I decided that the design would fail if it had more than 105 N of rear lift or more than 12 N of added drag. The result was 70 N of rear lift with no measurable added drag, which is 50 N less than my first redesign.
   profile_title: Height of the rear deck at the center, mm
   profile_note: Distance back from the CAD origin, mm. The height is stretched so the 12 mm change is easier to see.
   pressure_title: Pressure along the glass and trunk
@@ -243,13 +245,57 @@ long_tail:
     - {img: front-detail, name: Headlight and grille}
     - {img: diffuser, name: Carbon fiber diffuser and exhaust tips}
   width_title: Rear width, mm
-  limits_title: What still needs to be tested
+  wake_title: A weak point of my design
+  wake_text: |-
+    My tail makes the area of backward air behind the car bigger. A larger wake usually means more drag, so I expect an engineer to ask about it.
+
+    The stock trunk sends the air down behind the car. That closes the wake quickly, but it also creates the rear lift. My tail stops most of that, so the lift goes down and the wake stays open longer.
+
+    The wake alone does not make the design inefficient, because the total drag did not measurably change. There is still a cost. The tail adds about 24 N of drag on the rear faces of the car, and lower drag on the rear glass, trunk and roof makes up for it.
+  wake_note: The center of the car makes the wake look worse than it is. More than about 500 mm from the center, the wake is smaller than stock.
+  wake_rows:
+    - {name: Backward air at the center, stock: 0.36 m², tail: 0.86 m²}
+    - {name: Backward air behind the whole car, stock: 393 liters, tail: 622 liters}
+    - {name: How far it reaches behind the bumper, stock: 0.79 m, tail: 1.29 m}
+    - {name: Total drag, stock: 466 N, tail: 464 N}
+    - {name: Rear lift, stock: 289 N, tail: 70 N}
+  limits_title: Why these results can't be fully trusted
   limits: |-
-    I have not tested any of this on my real car yet, and I have not printed or installed the new tail at full size.
+    I trust the direction of the result more than the exact numbers. The 219 N drop in rear lift is about nine times larger than its uncertainty of 23 N. The drag and the wake are much less certain.
+  limit_rows:
+    - {name: Nothing has been tested on a real car, text: "I have no wind tunnel or road data to compare with. This is the most important reason. I have also not printed or installed the new tail at full size."}
+    - {name: The simulation gives one steady average, text: "The air behind a real car is always moving and changing. The type of simulation I used (steady RANS) is weakest in this area. A published study on a Volvo S60 found that it predicted a longer wake than the wind tunnel measured."}
+    - {name: I only simulated half of the car, text: "The other half is treated as a mirror image, so the air can't move from side to side. The wake grew the most right at the center, where this matters the most."}
+    - {name: My drag numbers are only accurate to about 11 N, text: "Drag still changed by 11 N between my medium and fine mesh, and I did that test on a different version of the car. I can say the drag did not clearly change, but I can't say that my tail lowers it."}
+    - {name: The stock car result moved around, text: "Rear lift on the stock car kept going up and down during the simulation, so I used the average of the last 1,000 steps."}
+    - {name: The car model is simplified, text: "The grille is sealed, so no air goes through the engine bay. The wheels are solid discs. The stock model does not have the factory trunk lip, and adding it could make my improvement smaller. The side skirts and lower ride height in my renders are not in these simulations either."}
+    - {name: I only tested one condition, text: "Every simulation is at 120 km/h with a level car and no crosswind."}
+    - {name: The widebody simulations have a mistake, text: "All six have a small extra strip at the front wheel that should not be there. I fixed the model but have not run them again, so comparing them to my stock width cars is only approximate."}
+  next_title: Why I kept this shape
+  next_text: |-
+    I looked at a version of the tail with a smaller wake. It still uses the stock bumper and it is not wider than the car.
 
-    I ran these simulations in OpenFOAM at one speed with no crosswind. The redesign used about 2.7 million cells. The shape I simulated is a mesh version of the tail, and the final CAD part matches it within 0.5 mm over 99.7% of the top surface.
+    I used two Claude subagents for this. One measured the wake in my simulations, and the other checked its work and compared it with published research. They found that the height of the edge at the center has the biggest effect on the wake.
 
-    All six widebody simulations have a small extra strip at the front wheel that should not be there. I fixed the model but have not run them again. I trust the comparisons between the widebody cars, but comparing them to my stock width cars is only approximate.
+    They estimated that the wake would only get 1 to 5% smaller, and that it could give back up to 25 N of the lift reduction. That is a small improvement for what I could lose, so I kept the current tail.
+  next_changes:
+    - {name: Lower the center of the edge by 9 mm, text: "The edge also goes up by 5 mm on each side, about 500 mm from the center. This makes it straighter across the car."}
+    - {name: Fill the hollow under the outer corners, text: "The sides move out by up to 21 mm under the edge. The body line on the sides stays where it is."}
+  next_now: The current tail, which I kept
+  next_new: The version with a smaller wake. I did not simulate or build it.
+  next_chart: Height of the rear edge across the car, mm
+  next_chart_note: Distance from the center of the car, mm. The height is stretched so the change is easier to see.
+  next_compare_title: What would change
+  next_compare:
+    - {name: Backward air behind the whole car, now: 622 liters, new: 1 to 5% smaller}
+    - {name: Rear lift, now: 70 N, new: Up to 95 N}
+    - {name: Drag, now: 464 N, new: No clear change}
+  next_expect: |-
+    The numbers for the smaller wake version are estimates, not simulation results.
+
+    A much smaller wake would need a lower edge. In my simulations, raising the edge by 12 mm took away 50 N of rear lift, so every 1 mm lower gives back about 4 N.
+  future_title: Future steps
+  future_text: I want to tape strings to the tail and rear glass to see where the air separates on the real car. I also want to simulate the full car with crosswind, using a method that shows how the air changes over time.
 
 snorkel:
   title: Ram Air Snorkel

@@ -29,7 +29,7 @@ main>section{margin-bottom:var(--gap)}
 .statement{font-size:clamp(28px,4.2vw,56px);max-width:19em;margin-bottom:clamp(40px,6vw,72px)}
 .work{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,72px) 40px}.statement{grid-column:1/-1;margin-bottom:0}
 .project{text-decoration:none;display:block}.project img{width:100%;aspect-ratio:3/2;object-fit:cover;background:#E6E7E6}
-.project div{margin-top:18px}.project p{margin-top:8px}.project:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.project div{margin-top:18px}.project p{margin-top:8px}.project .btn{margin-top:20px}.project:hover .btn{background:#98210F}.project:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 .project:nth-of-type(1){grid-column:1/-1;display:grid;grid-template-columns:2fr 1fr;gap:40px;align-items:end}.project:nth-of-type(1) img{aspect-ratio:16/10}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(40px,6vw,88px);align-items:start}
 .split>img{width:100%}.split h3+p,.split h3+.prose,.split h2+.prose{margin-top:16px}
@@ -118,3 +118,4 @@ button[aria-pressed=true],.pedals .on{background:var(--paper);color:var(--ink);b
  .hero h1{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}.hero .intro{animation:rise 1s cubic-bezier(.2,.7,.2,1) .15s both}
 }
 @keyframes rise{from{opacity:0;translate:0 36px}}
+.after{margin-top:20px}h3.future{margin-top:40px}
