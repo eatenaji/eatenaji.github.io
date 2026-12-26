@@ -1,0 +1,14 @@
+---
+layout: page
+title: Assetto Corsa Mod
+description: My Giulia Ti in Assetto Corsa with and without my long tail, using the lift from my own simulations.
+---
+{% assign c = site.data.content %}{% assign t = c.assetto_corsa %}
+<section class="wrap split head"><div><h1>{{ t.title }}</h1><p class="lead">{{ t.intro }}</p><p class="note">{{ t.note }}</p></div><img class="plain" src="assets/img/assetto-corsa.jpg" alt="Render of my long tail and side skirts, reshaped to fit the car in the game"></section>
+<section class="wrap split"><div><h2>{{ t.cars_title }}</h2><div class="prose">{{ t.cars_text | markdownify }}</div></div>
+<table class="tests"><thead><tr><th scope="col">In the game files, 120 km/h</th><th scope="col">Stock</th><th scope="col">My tail</th></tr></thead><tbody>{% for r in t.cars %}<tr><th scope="row">{{ r.name }}</th><td data-l="Stock">{{ r.stock }}</td><td data-l="My tail">{{ r.tail }}</td></tr>{% endfor %}</tbody></table></section>
+<section class="wrap"><h2>{{ t.sources_title }}</h2><dl class="rows">{% for r in t.sources %}<div><dt>{{ r.name }}</dt><dd>{{ r.text }}</dd></div>{% endfor %}</dl></section>
+<section class="wrap"><h2>{{ t.check_title }}</h2><p class="measure">{{ t.check_text }}</p>
+<table class="tests"><thead><tr><th scope="col">Question</th><th scope="col">What I will measure</th><th scope="col">Goal</th></tr></thead><tbody>{% for r in t.checks %}<tr><th scope="row">{{ r.question }}</th><td data-l="What I will measure">{{ r.measure }}</td><td data-l="Goal">{{ r.pass }}</td></tr>{% endfor %}</tbody></table><p class="note measure">{{ t.check_note }}</p></section>
+<section class="wrap split"><h2>{{ t.model_title }}</h2><div class="prose">{{ t.model | markdownify }}</div></section>
+<p class="wrap next"><a class="link" href="long-tail.html">Next: Giulia Long Tail</a></p>

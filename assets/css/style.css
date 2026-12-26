@@ -27,7 +27,7 @@ main>section{margin-bottom:var(--gap)}
 .hero img{grid-area:1/2/3/3;width:100%;aspect-ratio:4/3;max-height:78svh;object-fit:cover;object-position:77% 60%}
 .intro{align-self:end;font-size:clamp(18px,1.5vw,21px);line-height:1.5}.intro .actions{margin-top:24px;font-size:17px}
 .statement{font-size:clamp(28px,4.2vw,56px);max-width:19em;margin-bottom:clamp(40px,6vw,72px)}
-.work{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,72px) 40px}.statement{grid-column:1/-1;margin-bottom:0}
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(40px,6vw,72px) 40px}.statement{grid-column:1/-1;margin-bottom:0}
 .project{text-decoration:none;display:block}.project img{width:100%;aspect-ratio:3/2;object-fit:cover;background:#E6E7E6}
 .project div{margin-top:18px}.project p{margin-top:8px}.project .btn{margin-top:20px}.project:hover .btn{background:#98210F}.project:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 .project:nth-of-type(1){grid-column:1/-1;display:grid;grid-template-columns:2fr 1fr;gap:40px;align-items:end}.project:nth-of-type(1) img{aspect-ratio:16/10}
