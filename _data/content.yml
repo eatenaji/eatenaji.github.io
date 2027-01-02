@@ -46,7 +46,7 @@ projects:
     alt: Render of my long tail and side skirts, made for the game
     text: I put my Giulia Ti in a racing simulator, with the stock body and with my long tail, to compare how they handle.
     tools: Python, Blender, OpenFOAM
-    status: Built, not driven in the game yet
+    status: Built and driven in the game
 
 long_tail:
   title: Giulia Long Tail
@@ -346,7 +346,7 @@ spoiler:
 assetto_corsa:
   title: Assetto Corsa Mod
   intro: I made two versions of my Giulia Ti for Assetto Corsa, a racing simulator. One is stock and the other has my long tail. I want to feel how less rear lift changes the way the car handles.
-  note: I have not driven either car in the game yet.
+  note: I have driven the car in the game.
   cars_title: What is different between the two cars
   cars_text: |-
     I put the lift from my own simulations into the physics files of each car. Everything else is the same, except that my tail adds about 7 kg.
